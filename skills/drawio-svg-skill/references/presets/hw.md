@@ -54,8 +54,8 @@
 
 ## 接线颜色快查表
 
-提取自 `rules/svg-style.md`，方便接线图创建时快速参考。
-**始终以 `rules/svg-style.md` 为权威来源**。
+提取自 `references/svg-style.md`，方便接线图创建时快速参考。
+**始终以 `references/svg-style.md` 为权威来源**。
 
 | 类别 | Fill (浅) | Stroke / Text |
 |------|----------|---------------|
@@ -124,7 +124,7 @@
 
 - [ ] 所有引脚号与 `rules/hardware-params.md` 完全一致
 - [ ] 所有电压/电流规格与 `rules/hardware-params.md` 一致
-- [ ] 接线颜色遵循类别配色（`rules/svg-style.md`）
+- [ ] 接线颜色遵循类别配色（`references/svg-style.md`）
 - [ ] 分压器标注 5V → 3.3V 的电阻值和分压比
 - [ ] 元件框使用正确的类别填充 + 描边
 - [ ] 引脚表有深色表头 + 分类着色行

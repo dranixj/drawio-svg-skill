@@ -42,11 +42,11 @@
 ## Step 3: 加载规范
 
 ```
-→ 读取 rules/svg-style.md — 通用视觉规范
+→ 读取 references/svg-style.md — 通用视觉规范
 → 读取预设追加规则（如 hw 预设需额外读取 rules/hardware-params.md）
 ```
 
-从 `rules/svg-style.md` 提取：
+从 `references/svg-style.md` 提取：
 - 双语约定（EN: Consolas / CN: Microsoft YaHei）
 - 分类配色表（填充色、描边色、文字色）
 - 箭头 marker 定义（信号 7×5 / 尺寸标注 8×6）
@@ -141,7 +141,7 @@ python3 -c "import xml.etree.ElementTree as ET; ET.parse('{output_dir}/{name}.sv
 - [ ] 折线转角使用圆弧过渡（A 命令，r=8-12）
 - [ ] 流程/状态图使用正交折线，避免斜线直连
 - [ ] 线不穿入框内部，无视觉重叠
-- [ ] 圆弧 sweep-flag 方向正确（参见 `rules/svg-style.md` 转角速查表）
+- [ ] 圆弧 sweep-flag 方向正确（参见 `references/svg-style.md` 转角速查表）
 - [ ] 连线不穿越其他元素框体
 - [ ] 多箭头指向同一元素时入口点等距分布
 
@@ -149,7 +149,7 @@ python3 -c "import xml.etree.ElementTree as ET; ET.parse('{output_dir}/{name}.sv
 
 - [ ] viewBox 高度足够容纳全部内容（底部留白 20px+）
 - [ ] 标题居中，font-size="20"，font-weight="bold"
-- [ ] 配色与 `rules/svg-style.md` 分类一致
+- [ ] 配色与 `references/svg-style.md` 分类一致
 - [ ] 箭头 markers 在 `<defs>` 中定义且正确引用
 - [ ] 图例框存在，不与内容重叠
 - [ ] 分节注释格式 `<!-- ===== Section ===== -->`

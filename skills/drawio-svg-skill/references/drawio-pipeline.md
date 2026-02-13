@@ -6,10 +6,10 @@
 ## 前置条件
 
 - 已生成纯 SVG（EN 版本），通过 XML 校验
-- `drawio_tool.py` 可用：`.opencode/skills/drawio/scripts/drawio_tool.py`
+- `drawio_tool.py` 可用：`${SKILL_DIR}/scripts/drawio_tool.py`
 
 ```bash
-TOOL=.opencode/skills/drawio/scripts/drawio_tool.py
+TOOL=${SKILL_DIR}/scripts/drawio_tool.py
 ```
 
 ## 5 步管线

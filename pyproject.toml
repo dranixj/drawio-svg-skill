@@ -6,7 +6,6 @@ requires-python = ">=3.10"
 dependencies = [
     "beautifulsoup4>=4.12",
     "lxml>=4.9",
-    "cssutils>=2.7",
 ]
 
 [project.optional-dependencies]

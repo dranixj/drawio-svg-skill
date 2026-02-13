@@ -85,7 +85,7 @@ Claude 生成 draw.io 图表时的 XML 参考。生成后用 `drawio_tool.py wra
 
 ## 项目配色映射
 
-引用 `rules/svg-style.md` 色板，以下为 mxGraph style 形式：
+引用 `references/svg-style.md` 色板，以下为 mxGraph style 形式：
 
 ### 功能模块
 
