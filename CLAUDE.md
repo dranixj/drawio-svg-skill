@@ -18,7 +18,6 @@ examples/                  # 示例输出（后续添加）
 - Lint/Format：`ruff`（配置见 pyproject.toml）
 - 测试：`pytest`，fixture 在 `tests/fixtures/`
 - Skill 文档内脚本路径使用 `${SKILL_DIR}/scripts/drawio_tool.py`
-- `rules/hardware-params.md` 是宿主项目的外部依赖，不在本仓库中
 
 ## 常用命令
 

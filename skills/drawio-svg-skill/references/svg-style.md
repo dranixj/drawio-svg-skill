@@ -1,4 +1,4 @@
-# SVG Diagram Style — ShuttleSage
+# SVG Diagram Style
 
 ## Bilingual Convention
 
@@ -22,8 +22,8 @@ First child after `<defs>`. No visible border stroke.
 ```xml
 <text x="{centre}" y="35" text-anchor="middle"
       font-size="20" font-weight="bold" fill="#222">
-  ShuttleSage - {Diagram Title}          <!-- EN -->
-  羽灵拾者 - {图表标题}                   <!-- CN -->
+  {Project Name} - {Diagram Title}        <!-- EN -->
+  {项目名} - {图表标题}                   <!-- CN -->
 </text>
 <text x="{centre}" y="55" text-anchor="middle"
       font-size="13" fill="#666">
@@ -53,28 +53,22 @@ First child after `<defs>`. No visible border stroke.
 - Always starts at `0 0`
 - Ensure height accommodates all content (tables + notes) with 20px+ margin
 
-## Color Palette by Category
+## Color Palette by Semantic Category
 
-| Category | Fill (light) | Stroke / Text | Background tint |
-|----------|-------------|---------------|-----------------|
-| **Power / Battery** | `#ffcdd2` | `#c62828` / `#d32f2f` | `#fce4ec` |
-| **Motor output** | `#fff9c4` | `#f57f17` | — |
-| **Motor driver IC** | `#e3f2fd` | `#1565c0` | `#bbdefb` |
-| **RPi / GPIO** | `#e8f5e9` / `#c8e6c9` | `#2e7d32` / `#1b5e20` | — |
-| **Camera / Vision** | `#4caf50` fill | `#2e7d32` stroke | `#e8f5e9` |
-| **Ultrasonic** | `#42a5f5` | `#1565c0` | `#e3f2fd` |
-| **IR sensors** | `#ff5722` | `#d84315` | `#fff3e0` |
-| **IMU / I2C** | `#9c27b0` | `#6a1b9a` | `#f3e5f5` |
-| **3D-printed parts** | `#ff9800` | `#e65100` | `#ffe0b2` |
-| **Standby/Enable** | — | `#e65100` | `#fff3e0` |
-| **PWM signals** | — | `#1565c0` | `#e3f2fd` |
-| **Chassis / Structural** | `#eceff1` / `#b0bec5` | `#90a4ae` / `#546e7a` | — |
-| **Standoffs** | `#ffd54f` | `#f9a825` | — |
-| **Connector / Cable** | `#d4a373` / `#8d6e63` | `#5d4037` | — |
-| **Wiring (generic)** | — | `#555` | — |
-| **Dimensions** | — | `#999` | — |
-| **Notes** | — | `#555` | — |
-| **Caution / Warning** | `#fce4ec` | `#c62828` | — |
+基础语义色板。预设可通过"配色映射"将领域概念映射到语义类别。
+
+| Semantic Category | Description | Fill (light) | Stroke / Text |
+|-------------------|-------------|-------------|---------------|
+| **Primary** | 主模块 / 核心 | `#e8f5e9` | `#2e7d32` |
+| **Secondary** | 次模块 / 辅助 | `#e3f2fd` | `#1565c0` |
+| **Accent** | 强调 / 输出 | `#fff9c4` | `#f57f17` |
+| **Warning** | 警告 / 危险 | `#ffcdd2` | `#c62828` |
+| **Info** | 信息 / 传感 | `#e3f2fd` | `#1565c0` |
+| **Neutral** | 中性 / 结构 | `#eceff1` | `#546e7a` |
+| **Purple** | 协议 / 总线 | `#f3e5f5` | `#6a1b9a` |
+| **Orange** | 物理 / 定制 | `#ffe0b2` | `#e65100` |
+| **Connector** | 连接 / 线缆 | `#d4a373` | `#5d4037` |
+| **Annotation** | 标注 / 尺寸 | — | `#999` |
 
 ## Arrow Markers
 
@@ -162,15 +156,6 @@ Dimension arrows (8×6, unchanged):
 ```
 
 Padded with `=` to ~60 chars width.
-
-## Cable / Wiring Paths
-
-- Thick dashed: `stroke-width="4"–"5"`, `stroke-dasharray="6,3"` or `"8,4"`
-- `stroke-linecap="round"`
-
-## FOV / Range Visualization
-
-Use `radialGradient` or `linearGradient` with category color fading to near-transparent.
 
 ## Validation
 

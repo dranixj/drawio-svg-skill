@@ -22,10 +22,10 @@ description: >-
 TOOL=${SKILL_DIR}/scripts/drawio_tool.py
 
 # 工具: SVG → drawio.svg（向后兼容）
-python $TOOL docs/diagrams/state_machine.svg
+python $TOOL input.svg
 
 # 工具: convert + 透明背景
-python $TOOL convert docs/diagrams/state_machine.svg --bg transparent
+python $TOOL convert input.svg --bg transparent
 
 # 工具: 双语同步（EN 结构 → CN，保留 CN 文本）
 python $TOOL sync en.drawio.svg cn.drawio.svg -l cn
@@ -36,6 +36,24 @@ python $TOOL sync en.drawio.svg ja.drawio.svg -l ja
 # 工具: mxGraph XML 封装
 python $TOOL wrap cells.xml -o diagram.drawio.svg --bg transparent
 ```
+
+## 项目上下文配置
+
+宿主项目可在 `CLAUDE.md` 中提供配置，覆盖 skill 内置默认值：
+
+```yaml
+drawio_skill:
+  project_name: "MyProject"        # 图表标题前缀 + mxfile agent 属性
+  output_dirs:
+    arch: "docs/diagrams/"         # 架构图输出目录
+    hw: "hardware/diagrams/"       # 硬件图输出目录
+  rules_files:
+    hw: "rules/hardware-params.md" # 硬件参数文件路径
+```
+
+**读取优先级**：宿主项目配置 > 预设默认值 > skill 内置默认值。
+
+未提供配置时，skill 使用内置默认值正常工作。
 
 ## 输入模式
 
@@ -49,10 +67,10 @@ python $TOOL wrap cells.xml -o diagram.drawio.svg --bg transparent
 
 | 参数 | `arch`（架构图） | `hw`（硬件图） |
 |------|-----------------|---------------|
-| 输出目录 | `docs/diagrams/` | `hardware/diagrams/` |
-| 追加规则 | — | `rules/hardware-params.md` |
+| 输出目录 | 由宿主项目配置（默认 `docs/diagrams/`） | 由宿主项目配置（默认 `hardware/diagrams/`） |
+| 追加规则 | — | 宿主项目硬件参数文件 |
 | 内容范围 | FSM、管线、线程、协议、依赖、工作流 | 接线、引脚、电路、电源、传感器布局 |
-| 样式参考 | `state_machine.svg`、`system_architecture.svg` | `motor_driver.svg`、`power_distribution.svg` |
+| 样式参考 | 宿主项目中已有架构图 | 宿主项目中已有硬件图 |
 | 特有约定 | — | 接线颜色、引脚表格式、FOV 可视化 |
 | 详细规约 | `references/presets/arch.md` | `references/presets/hw.md` |
 
@@ -73,7 +91,7 @@ drawio 管线 5 步详见 [references/drawio-pipeline.md](references/drawio-pipe
 ### convert — SVG → drawio
 
 ```bash
-python drawio_tool.py convert INPUT [-o OUT] [-f FORMAT] [--bg COLOR]
+python drawio_tool.py convert INPUT [-o OUT] [-f FORMAT] [--bg COLOR] [--agent NAME]
 ```
 
 | 参数 | 说明 | 默认 |
@@ -82,6 +100,7 @@ python drawio_tool.py convert INPUT [-o OUT] [-f FORMAT] [--bg COLOR]
 | `-o` | 输出文件路径 | `{input}.drawio.svg` |
 | `-f` | 输出格式：`drawio` / `drawio.svg` | `drawio.svg` |
 | `--bg` | 背景色：`transparent` / `white` / `#xxxxxx` | `white` |
+| `--agent` | mxfile agent 属性（项目名） | `drawio-svg-skill` |
 
 **背景色行为**：
 
@@ -142,7 +161,7 @@ python drawio_tool.py sync SOURCE TARGET [-o OUT] [-l LANG] [--threshold N]
 ### wrap — mxGraph XML 封装
 
 ```bash
-python drawio_tool.py wrap INPUT [-o OUT] [-f FORMAT] [--bg COLOR] [--width W] [--height H]
+python drawio_tool.py wrap INPUT [-o OUT] [-f FORMAT] [--bg COLOR] [--width W] [--height H] [--agent NAME]
 ```
 
 | 参数 | 说明 | 默认 |
@@ -153,6 +172,7 @@ python drawio_tool.py wrap INPUT [-o OUT] [-f FORMAT] [--bg COLOR] [--width W] [
 | `--bg` | 背景色 | `white` |
 | `--width` | 画布宽度 | `800` |
 | `--height` | 画布高度 | `600` |
+| `--agent` | mxfile agent 属性（项目名） | `drawio-svg-skill` |
 
 **输入自适应**：
 - 完整 `<mxfile>` → 直接使用
@@ -206,7 +226,7 @@ sync 命令完成结构同步（Phase 1）后，Claude 执行翻译（Phase 2）
 
 ```bash
 # 示例：生成后封装
-python drawio_tool.py wrap /tmp/cells.xml -o docs/diagrams/new_diagram.drawio.svg --bg transparent
+python drawio_tool.py wrap /tmp/cells.xml -o output/new_diagram.drawio.svg --bg transparent
 ```
 
 ## 限制事项
@@ -241,4 +261,4 @@ python drawio_tool.py wrap /tmp/cells.xml -o docs/diagrams/new_diagram.drawio.sv
 | [references/svg-style.md](references/svg-style.md) | 配色/字体/箭头（运行时引用） |
 | [references/presets/arch.md](references/presets/arch.md) | 架构图预设 |
 | [references/presets/hw.md](references/presets/hw.md) | 硬件图预设 |
-| `rules/hardware-params.md` | GPIO/规格（仅 hw 预设，宿主项目外部依赖） |
+| 宿主项目硬件参数文件 | GPIO/规格（仅 hw 预设，路径由项目配置指定） |

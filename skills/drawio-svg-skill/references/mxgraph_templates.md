@@ -83,35 +83,34 @@ Claude 生成 draw.io 图表时的 XML 参考。生成后用 `drawio_tool.py wra
 | `exitX=0.5;exitY=1` | `0`-`1` | 出口相对位置 |
 | `entryX=0.5;entryY=0` | `0`-`1` | 入口相对位置 |
 
-## 项目配色映射
+## 语义配色映射
 
-引用 `references/svg-style.md` 色板，以下为 mxGraph style 形式：
+引用 `references/svg-style.md` 语义色板，以下为 mxGraph style 形式。
+预设可通过"配色映射"将领域概念映射到语义类别。
 
-### 功能模块
+### 语义类别
 
-| 模块 | fillColor | strokeColor | fontColor |
-|------|-----------|-------------|-----------|
-| RPi / GPIO | `#e8f5e9` | `#2e7d32` | `#1b5e20` |
-| Motor driver | `#e3f2fd` | `#1565c0` | `#1565c0` |
-| Motor output | `#fff9c4` | `#f57f17` | `#f57f17` |
-| Power / Battery | `#ffcdd2` | `#c62828` | `#c62828` |
-| Camera / Vision | `#e8f5e9` | `#2e7d32` | `#2e7d32` |
-| Ultrasonic | `#e3f2fd` | `#1565c0` | `#1565c0` |
-| IR sensors | `#fff3e0` | `#d84315` | `#d84315` |
-| IMU / I2C | `#f3e5f5` | `#6a1b9a` | `#6a1b9a` |
-| Chassis | `#eceff1` | `#546e7a` | `#546e7a` |
-| Warning | `#fce4ec` | `#c62828` | `#c62828` |
+| 语义类别 | fillColor | strokeColor | fontColor |
+|---------|-----------|-------------|-----------|
+| Primary | `#e8f5e9` | `#2e7d32` | `#1b5e20` |
+| Secondary | `#e3f2fd` | `#1565c0` | `#1565c0` |
+| Accent | `#fff9c4` | `#f57f17` | `#f57f17` |
+| Warning | `#ffcdd2` | `#c62828` | `#c62828` |
+| Info | `#e3f2fd` | `#1565c0` | `#1565c0` |
+| Neutral | `#eceff1` | `#546e7a` | `#546e7a` |
+| Purple | `#f3e5f5` | `#6a1b9a` | `#6a1b9a` |
+| Orange | `#ffe0b2` | `#e65100` | `#e65100` |
 
 ### 连线颜色
 
-| 用途 | strokeColor |
-|------|-------------|
-| 通用连线 | `#546e7a` |
-| 电源线 | `#c62828` |
-| 信号线 | `#1565c0` |
-| 数据线 | `#2e7d32` |
-| IMU/I2C | `#6a1b9a` |
-| 警告 | `#e65100` |
+| 语义用途 | strokeColor |
+|---------|-------------|
+| 通用 / Neutral | `#546e7a` |
+| Warning | `#c62828` |
+| Secondary | `#1565c0` |
+| Primary | `#2e7d32` |
+| Purple | `#6a1b9a` |
+| Orange | `#e65100` |
 
 ## 布局模板
 
@@ -206,7 +205,8 @@ fontFamily=Microsoft YaHei # 中文版
 ## 完整 mxfile 骨架
 
 ```xml
-<mxfile host="app.diagrams.net" agent="ShuttleSage" version="24.7.0" type="device">
+<!-- agent: 默认 "drawio-svg-skill"，可通过 --agent 参数或项目配置覆盖 -->
+<mxfile host="app.diagrams.net" agent="{project_name}" version="24.7.0" type="device">
   <diagram name="Page-1" id="diagram-id">
     <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1"
       tooltips="1" connect="1" arrows="1" fold="1" page="0"

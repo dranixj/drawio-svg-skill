@@ -10,6 +10,7 @@
 
 ```bash
 TOOL=${SKILL_DIR}/scripts/drawio_tool.py
+AGENT="${PROJECT_NAME:-drawio-svg-skill}"  # 由宿主项目配置提供
 ```
 
 ## 5 步管线
@@ -17,7 +18,7 @@ TOOL=${SKILL_DIR}/scripts/drawio_tool.py
 ### Step 1: convert — SVG → EN drawio.svg
 
 ```bash
-python $TOOL convert {name}.svg --bg transparent
+python $TOOL convert {name}.svg --bg transparent --agent "$AGENT"
 # 输出: {name}.drawio.svg
 ```
 
@@ -93,12 +94,14 @@ python $TOOL sync {name}.drawio.svg {name}_cn.drawio.svg -l cn
 
 然后执行 Step 3-5 处理新增的 `[TODO:cn]` 标记。
 
-## 目录约定
+## 目录约定（建议，可由宿主项目覆盖）
 
-| 预设 | 输出目录 |
-|------|---------|
+| 预设 | 默认输出目录 |
+|------|------------|
 | `arch` | `docs/diagrams/` |
 | `hw` | `hardware/diagrams/` |
+
+> 宿主项目可通过项目配置（见 SKILL.md「项目上下文配置」）覆盖上述目录。
 
 文件命名：`{name}.drawio.svg`（EN）、`{name}_cn.drawio.svg`（CN）。
 纯 SVG 中间文件可保留或删除，`.drawio.svg` 为最终交付物。

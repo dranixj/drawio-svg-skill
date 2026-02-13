@@ -43,7 +43,7 @@
 
 ```
 → 读取 references/svg-style.md — 通用视觉规范
-→ 读取预设追加规则（如 hw 预设需额外读取 rules/hardware-params.md）
+→ 读取预设追加规则（如 hw 预设需额外读取宿主项目硬件参数文件）
 ```
 
 从 `references/svg-style.md` 提取：
@@ -80,7 +80,7 @@
   <rect width="{W}" height="{H}" fill="#fafafa" rx="8"/>
   <text x="{W/2}" y="35" text-anchor="middle"
         font-size="20" font-weight="bold" fill="#222">
-    ShuttleSage - {English Title}
+    {Project Name} - {English Title}
   </text>
   <!-- ==================== Section Name ==================== -->
   <g><!-- Section content --></g>
@@ -130,7 +130,6 @@ python3 -c "import xml.etree.ElementTree as ET; ET.parse('{output_dir}/{name}.sv
 
 - 纯 SVG 中间文件：可保留（向后兼容）或删除
 - `.drawio.svg` 为最终交付物
-- 更新预设文件中的「已有图表清单」（如适用）
 
 ---
 

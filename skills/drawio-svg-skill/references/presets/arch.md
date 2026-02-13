@@ -6,7 +6,7 @@
 
 | 参数 | 值 |
 |------|-----|
-| 输出目录 | `docs/diagrams/` |
+| 输出目录 | `docs/diagrams/`（由宿主项目配置覆盖） |
 | 追加规则 | — |
 | 内容范围 | 见下方 |
 | 详细工作流 | `references/workflow.md`（通用 12 步） |
@@ -25,43 +25,17 @@
 - 采集工作流状态机
 - 其他非硬件电路的概念性图表
 
-## 已有图表清单
-
-| 图表 | 文件名 | 位置 |
-|------|--------|------|
-| 三层系统架构 | `system_architecture` + `_cn` | `docs/diagrams/` |
-| 10 状态 FSM | `state_machine` + `_cn` | `docs/diagrams/` |
-| 顶视物理布局 | `robot_top_view` + `_cn` | `docs/diagrams/` |
-| 侧视物理布局 | `robot_side_view` + `_cn` | `docs/diagrams/` |
-| 硬件系统概览 | `hardware_overview` + `_cn` | `docs/diagrams/` |
-| 采集流程状态机 | `collection_flow` + `_cn` | `hardware/diagrams/` |
-
-### Backlog（待创建）
-
-**Tier 2（高优先级）**：
-- `vision_pipeline` — 视觉处理管线
-- `threading_architecture` — 多线程模型
-- `websocket_protocol` — WebSocket 通信协议
-- `inference_fallback` — 双推理降级机制
-- `software_dependencies` — 模块依赖图
-- `development_timeline` — 6 阶段路线图
-- `safety_layers` — 4 层安全防护
-- `emergency_response` — 应急处理流程
-- `dual_inference` — 本地 + 远程推理
-
-**Tier 3（中优先级）**：
-- 扫描路径模式、目标管理器流程、难度热力图等
-- 实施时细化
-
 ## 样式参考映射
 
 创建新图表时，选择最接近的现有 SVG 作为参考模板：
 
 | 图表类型 | 参考文件 |
 |---------|---------|
-| 状态机 / 流程图 | `docs/diagrams/state_machine.svg` |
-| 系统概览 / 架构图 | `docs/diagrams/system_architecture.svg` |
-| 物理布局 | `docs/diagrams/robot_top_view.svg` |
+| 状态机 / 流程图 | `{output_dir}/state_machine.svg` |
+| 系统概览 / 架构图 | `{output_dir}/system_architecture.svg` |
+| 物理布局 | `{output_dir}/layout.svg` |
+
+> 注：`{output_dir}` 由宿主项目配置，默认 `docs/diagrams/`。
 
 ## Mode A 特有操作
 
@@ -78,11 +52,24 @@ ASCII 图转换（来自 `docs/` 中的 markdown 文件）：
 ![{中文图表名}](diagrams/{name}_cn.drawio.svg)
 ```
 
+## 配色映射（arch 建议）
+
+将架构图领域概念映射到 `references/svg-style.md` 语义色板：
+
+| 领域概念 | 语义类别 | fillColor | strokeColor |
+|---------|---------|-----------|-------------|
+| 核心模块 / 主进程 | Primary | `#e8f5e9` | `#2e7d32` |
+| 服务 / 后端 | Secondary | `#e3f2fd` | `#1565c0` |
+| UI / 外部接口 | Accent | `#fff9c4` | `#f57f17` |
+| 错误 / 异常 | Warning | `#ffcdd2` | `#c62828` |
+| 协议 / 总线 | Purple | `#f3e5f5` | `#6a1b9a` |
+| 基础设施 / 框架 | Neutral | `#eceff1` | `#546e7a` |
+
 ## 质量检查（arch 特有）
 
 通用检查项见 `references/workflow.md` 末尾，以下为架构图补充：
 
-- [ ] 状态机：所有状态名与 `software/main/state_machine.py` 一致
-- [ ] 线程模型：与 `AGENTS.md` 中的线程表一致
-- [ ] 模块依赖：与 `software/` 实际包结构一致
-- [ ] 协议图：消息格式与 `software/communication/` 代码一致
+- [ ] 状态机：所有状态名与宿主项目对应源文件一致
+- [ ] 线程模型：与宿主项目线程/并发文档一致
+- [ ] 模块依赖：与宿主项目实际包结构一致
+- [ ] 协议图：消息格式与宿主项目通信代码一致

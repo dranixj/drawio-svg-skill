@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Optional, List, Dict, Tuple, Any
 from xml.etree import ElementTree as ET
 
+DEFAULT_AGENT = "drawio-svg-skill"
+
 
 # ---------------------------------------------------------------------------
 # 依赖检查
@@ -776,10 +778,11 @@ class MXGraphBuilder:
     """将解析后的元素列表转换为 mxfile XML。"""
 
     def __init__(self, viewbox: Tuple[float, float, float, float],
-                 bg: str = 'white'):
+                 bg: str = 'white', agent: str = DEFAULT_AGENT):
         self.viewbox = viewbox
         self.cell_id = 1
         self.bg = bg
+        self.agent = agent
 
     def _get_id(self) -> str:
         self.cell_id += 1
@@ -800,7 +803,7 @@ class MXGraphBuilder:
 
         return (
             f'<mxfile host="app.diagrams.net" modified="2026-02-10T00:00:00.000Z"'
-            f' agent="ShuttleSage" version="24.7.0" etag="svg-converted" type="device">\n'
+            f' agent="{self.agent}" version="24.7.0" etag="svg-converted" type="device">\n'
             f'  <diagram name="Page-1" id="svg-diagram">\n'
             f'    <mxGraphModel dx="{dx}" dy="{dy}" grid="1" gridSize="10"'
             f' guides="1" tooltips="1" connect="1" arrows="1" fold="1"'
@@ -1029,7 +1032,8 @@ class MXGraphBuilder:
 # ---------------------------------------------------------------------------
 
 def convert_file(input_path: Path, output_path: Optional[Path] = None,
-                 fmt: str = 'drawio.svg', bg: str = 'white'):
+                 fmt: str = 'drawio.svg', bg: str = 'white',
+                 agent: str = DEFAULT_AGENT):
     """将 SVG 文件转换为 draw.io 可编辑格式。"""
     from bs4 import BeautifulSoup
 
@@ -1047,7 +1051,7 @@ def convert_file(input_path: Path, output_path: Optional[Path] = None,
     elements = parser.parse()
     viewbox = parser.viewbox
 
-    builder = MXGraphBuilder(viewbox, bg=bg)
+    builder = MXGraphBuilder(viewbox, bg=bg, agent=agent)
     mxgraph = builder.build(elements)
 
     edge_count = sum(1 for e in elements if e.get('type') == 'edge')
@@ -1377,7 +1381,8 @@ class BilingualSyncer:
 
 def wrap_mxgraph(input_path: Path, output_path: Optional[Path] = None,
                  fmt: str = 'drawio.svg', bg: str = 'white',
-                 width: int = 800, height: int = 600) -> Path:
+                 width: int = 800, height: int = 600,
+                 agent: str = DEFAULT_AGENT) -> Path:
     """将 mxGraph XML 片段封装为 drawio.svg 或 .drawio 文件。
 
     输入自适应：
@@ -1400,7 +1405,7 @@ def wrap_mxgraph(input_path: Path, output_path: Optional[Path] = None,
         mxfile_xml = content
     elif content.startswith('<mxGraphModel'):
         mxfile_xml = (
-            '<mxfile host="app.diagrams.net" agent="ShuttleSage"'
+            f'<mxfile host="app.diagrams.net" agent="{agent}"'
             ' version="24.7.0" type="device">\n'
             '  <diagram name="Page-1" id="wrapped-diagram">\n'
             f'    {content}\n'
@@ -1410,7 +1415,7 @@ def wrap_mxgraph(input_path: Path, output_path: Optional[Path] = None,
     elif '<mxCell' in content:
         # 裸 mxCell 片段 → 包裹完整结构
         mxfile_xml = (
-            '<mxfile host="app.diagrams.net" agent="ShuttleSage"'
+            f'<mxfile host="app.diagrams.net" agent="{agent}"'
             ' version="24.7.0" type="device">\n'
             '  <diagram name="Page-1" id="wrapped-diagram">\n'
             f'    <mxGraphModel dx="{width}" dy="{height}" grid="1"'
@@ -1487,6 +1492,8 @@ def _build_parser() -> argparse.ArgumentParser:
                            help='输出格式 (默认: drawio.svg)')
     p_convert.add_argument('--bg', default='white',
                            help='背景色: transparent / white / #xxxxxx (默认: white)')
+    p_convert.add_argument('--agent', default=DEFAULT_AGENT,
+                           help=f'mxfile agent 属性 (默认: {DEFAULT_AGENT})')
 
     # --- sync ---
     p_sync = subparsers.add_parser(
@@ -1516,6 +1523,8 @@ def _build_parser() -> argparse.ArgumentParser:
                         help='画布宽度 (默认: 800)')
     p_wrap.add_argument('--height', type=int, default=600,
                         help='画布高度 (默认: 600)')
+    p_wrap.add_argument('--agent', default=DEFAULT_AGENT,
+                        help=f'mxfile agent 属性 (默认: {DEFAULT_AGENT})')
 
     return parser
 
@@ -1559,14 +1568,16 @@ def _cmd_convert(args):
         import glob
         for f in glob.glob(input_str):
             if f.endswith('.svg') and not f.endswith('.drawio.svg'):
-                convert_file(Path(f), fmt=args.format, bg=args.bg)
+                convert_file(Path(f), fmt=args.format, bg=args.bg,
+                             agent=args.agent)
     else:
         input_path = Path(input_str)
         if not input_path.exists():
             print(f"File not found: {input_str}")
             sys.exit(1)
         output_path = Path(args.output) if args.output else None
-        convert_file(input_path, output_path, fmt=args.format, bg=args.bg)
+        convert_file(input_path, output_path, fmt=args.format, bg=args.bg,
+                     agent=args.agent)
 
 
 def _cmd_sync(args):
@@ -1595,7 +1606,8 @@ def _cmd_wrap(args):
     wrap_mxgraph(
         input_path, output_path,
         fmt=args.format, bg=args.bg,
-        width=args.width, height=args.height)
+        width=args.width, height=args.height,
+        agent=args.agent)
 
 
 if __name__ == '__main__':
