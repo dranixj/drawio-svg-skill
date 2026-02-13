@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif">
+  <title>羽灵拾者 - 电池安全注意事项</title>
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="#fafafa" rx="8"/>
+
+  <!-- ==================== Title ==================== -->
+  <text x="450" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">羽灵拾者 - 电池安全注意事项</text>
+  <text x="450" y="55" text-anchor="middle" font-size="13" fill="#666">锂电池操作关键规范：禁止事项与必做事项</text>
+
+  <!-- ==================== NEVER DO Section ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="75" width="410" height="390" rx="8" fill="#ffcdd2" stroke="#c62828" stroke-width="1.5"/>
+  </g>
+
+  <!-- Section header -->
+  <rect x="30" y="75" width="410" height="36" rx="8" fill="#c62828"/>
+  <rect x="30" y="99" width="410" height="12" fill="#c62828"/>
+  <text x="55" y="100" font-size="16" font-weight="bold" fill="#fff">&#x26A0;  绝对不要</text>
+
+  <!-- Item 1 -->
+  <text x="55" y="140" font-size="14" font-weight="bold" fill="#c62828">&#x2717;</text>
+  <text x="75" y="140" font-size="10" fill="#333">使用来路不明的杂牌电芯</text>
+
+  <!-- Item 2 -->
+  <text x="55" y="175" font-size="14" font-weight="bold" fill="#c62828">&#x2717;</text>
+  <text x="75" y="175" font-size="10" fill="#333">将电池直接放在金属面上</text>
+
+  <!-- Item 3 -->
+  <text x="55" y="210" font-size="14" font-weight="bold" fill="#c62828">&#x2717;</text>
+  <text x="75" y="210" font-size="10" fill="#333">在无人看管时给电池充电</text>
+
+  <!-- Item 4 -->
+  <text x="55" y="245" font-size="14" font-weight="bold" fill="#c62828">&#x2717;</text>
+  <text x="75" y="245" font-size="10" fill="#333">使用破损、鼓包的电芯</text>
+
+  <!-- Item 5 -->
+  <text x="55" y="280" font-size="14" font-weight="bold" fill="#c62828">&#x2717;</text>
+  <text x="75" y="280" font-size="10" fill="#333">混用不同品牌/容量/新旧的电芯</text>
+
+  <!-- Item 6 -->
+  <text x="55" y="315" font-size="14" font-weight="bold" fill="#c62828">&#x2717;</text>
+  <text x="75" y="315" font-size="10" fill="#333">用普通充电器给锂电池组充电</text>
+  <text x="75" y="332" font-size="9" fill="#666">（必须用平衡充）</text>
+
+  <!-- ==================== MUST DO Section ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="460" y="75" width="410" height="390" rx="8" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+  </g>
+
+  <!-- Section header -->
+  <rect x="460" y="75" width="410" height="36" rx="8" fill="#2e7d32"/>
+  <rect x="460" y="99" width="410" height="12" fill="#2e7d32"/>
+  <text x="485" y="100" font-size="16" font-weight="bold" fill="#fff">&#x2705;  必须做到</text>
+
+  <!-- Item 1 -->
+  <text x="485" y="140" font-size="14" font-weight="bold" fill="#2e7d32">&#x2713;</text>
+  <text x="505" y="140" font-size="10" fill="#333">首次使用前检查每节电芯电压一致</text>
+  <text x="505" y="157" font-size="9" fill="#666">（差值 &lt; 0.05V）</text>
+
+  <!-- Item 2 -->
+  <text x="485" y="190" font-size="14" font-weight="bold" fill="#2e7d32">&#x2713;</text>
+  <text x="505" y="190" font-size="10" fill="#333">BMS 保护板焊接牢固后再使用</text>
+
+  <!-- Item 3 -->
+  <text x="485" y="230" font-size="14" font-weight="bold" fill="#2e7d32">&#x2713;</text>
+  <text x="505" y="230" font-size="10" fill="#333">充电时放在不可燃表面上</text>
+
+  <!-- Item 4 -->
+  <text x="485" y="270" font-size="14" font-weight="bold" fill="#2e7d32">&#x2713;</text>
+  <text x="505" y="270" font-size="10" fill="#333">旁边备一个灭火器或灭火毯</text>
+  <text x="505" y="287" font-size="9" fill="#666">（锂电池专用）</text>
+
+  <!-- ==================== Divider line ==================== -->
+  <line x1="450" y1="85" x2="450" y2="455" stroke="#ddd" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- ==================== Footer ==================== -->
+  <text x="450" y="485" text-anchor="middle" font-size="9" fill="#888">来源：07-risk-analysis.md | 安全关键：每次操作电池前必须复查</text>
+
+</svg>

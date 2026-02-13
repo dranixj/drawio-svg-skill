@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 920" font-family="Consolas, monospace">
+  <title>ShuttleSage - Shuttlecock Collection Workflow</title>
+  <defs>
+    <!-- Flow arrows -->
+    <marker id="arrow-flow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#1565c0"/>
+    </marker>
+    <marker id="arrow-yes" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrow-no" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#c62828"/>
+    </marker>
+    <marker id="arrow-loop" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#6a1b9a"/>
+    </marker>
+
+    <!-- State box filter (subtle shadow) -->
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="920" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="500" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">ShuttleSage - Shuttlecock Collection Workflow</text>
+  <text x="500" y="55" text-anchor="middle" font-size="13" fill="#666">State Machine | Perception → Decision → Action Pipeline</text>
+
+  <!-- ==================== Phase Labels (left side) ==================== -->
+  <g font-size="11" font-weight="bold" fill="#fff">
+    <!-- Perception phase -->
+    <rect x="20" y="85" width="90" height="150" rx="6" fill="#4caf50" opacity="0.85"/>
+    <text x="65" y="165" text-anchor="middle" transform="rotate(-90,65,165)" font-size="13">PERCEPTION</text>
+
+    <!-- Decision phase -->
+    <rect x="20" y="255" width="90" height="100" rx="6" fill="#1565c0" opacity="0.85"/>
+    <text x="65" y="310" text-anchor="middle" transform="rotate(-90,65,310)" font-size="13">DECISION</text>
+
+    <!-- Action phase -->
+    <rect x="20" y="375" width="90" height="330" rx="6" fill="#e65100" opacity="0.85"/>
+    <text x="65" y="545" text-anchor="middle" transform="rotate(-90,65,545)" font-size="13">ACTION</text>
+
+    <!-- Post-action phase -->
+    <rect x="20" y="725" width="90" height="160" rx="6" fill="#6a1b9a" opacity="0.85"/>
+    <text x="65" y="810" text-anchor="middle" transform="rotate(-90,65,810)" font-size="13">POST-ACTION</text>
+  </g>
+
+  <!-- ==================== START Node ==================== -->
+  <g transform="translate(500, 100)">
+    <ellipse cx="0" cy="0" rx="50" ry="22" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e7d32">START</text>
+  </g>
+
+  <!-- Arrow: START → IDLE -->
+  <line x1="500" y1="122" x2="500" y2="145" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ==================== S1: IDLE ==================== -->
+  <g transform="translate(500, 170)" filter="url(#shadow)">
+    <rect x="-90" y="-22" width="180" height="44" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">S1: IDLE</text>
+    <text x="0" y="12" text-anchor="middle" font-size="9" fill="#555">Awaiting start command</text>
+  </g>
+
+  <!-- Arrow: IDLE → SCAN -->
+  <line x1="500" y1="192" x2="500" y2="218" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-flow)"/>
+  <text x="510" y="210" font-size="9" fill="#1565c0">cmd: start</text>
+
+  <!-- ==================== S2: SCAN ==================== -->
+  <g transform="translate(500, 243)" filter="url(#shadow)">
+    <rect x="-90" y="-22" width="180" height="44" rx="8" fill="#e8f5e9" stroke="#4caf50" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="bold" fill="#2e7d32">S2: SCAN</text>
+    <text x="0" y="12" text-anchor="middle" font-size="9" fill="#555">Camera + YOLOv8 detection</text>
+  </g>
+
+  <!-- Dual inference annotation -->
+  <g transform="translate(720, 230)">
+    <rect x="-70" y="-18" width="140" height="48" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="1" stroke-dasharray="4,2"/>
+    <text x="0" y="-3" text-anchor="middle" font-size="9" font-weight="bold" fill="#e65100">Dual Inference</text>
+    <text x="0" y="10" text-anchor="middle" font-size="8" fill="#555">Local: YOLOv8-nano (RPi)</text>
+    <text x="0" y="22" text-anchor="middle" font-size="8" fill="#555">Remote: YOLOv8-medium (WS)</text>
+  </g>
+  <line x1="650" y1="243" x2="590" y2="243" stroke="#e65100" stroke-width="1" stroke-dasharray="4,2"/>
+
+  <!-- ==================== D1: Shuttlecock detected? (Diamond) ==================== -->
+  <g transform="translate(500, 310)">
+    <polygon points="0,-28 100,0 0,28 -100,0" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="10" font-weight="bold" fill="#1565c0">Shuttlecock</text>
+    <text x="0" y="10" text-anchor="middle" font-size="10" font-weight="bold" fill="#1565c0">detected?</text>
+  </g>
+
+  <!-- Arrow: D1 → No → SCAN (loop back left) -->
+  <path d="M400,310 L320,310 L320,243 L410,243" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#arrow-no)"/>
+  <text x="310" y="278" font-size="10" font-weight="bold" fill="#c62828" text-anchor="end">No</text>
+  <text x="310" y="292" font-size="8" fill="#888" text-anchor="end">rotate &amp; scan</text>
+
+  <!-- Arrow: D1 → Yes → APPROACH -->
+  <line x1="500" y1="338" x2="500" y2="370" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow-yes)"/>
+  <text x="510" y="360" font-size="10" font-weight="bold" fill="#2e7d32">Yes</text>
+
+  <!-- ==================== S3: APPROACH ==================== -->
+  <g transform="translate(500, 400)" filter="url(#shadow)">
+    <rect x="-90" y="-22" width="180" height="44" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">S3: APPROACH</text>
+    <text x="0" y="12" text-anchor="middle" font-size="9" fill="#555">Mecanum drive to target</text>
+  </g>
+
+  <!-- Ultrasonic annotation -->
+  <g transform="translate(720, 395)">
+    <rect x="-70" y="-14" width="140" height="28" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1" stroke-dasharray="4,2"/>
+    <text x="0" y="4" text-anchor="middle" font-size="9" fill="#1565c0">Ultrasonic obstacle avoidance</text>
+  </g>
+  <line x1="650" y1="400" x2="590" y2="400" stroke="#1565c0" stroke-width="1" stroke-dasharray="4,2"/>
+
+  <!-- Arrow: APPROACH → in range? -->
+  <line x1="500" y1="422" x2="500" y2="450" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ==================== D2: In collection range? ==================== -->
+  <g transform="translate(500, 478)">
+    <polygon points="0,-25 85,0 0,25 -85,0" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="0" y="-3" text-anchor="middle" font-size="10" font-weight="bold" fill="#1565c0">In range?</text>
+    <text x="0" y="10" text-anchor="middle" font-size="8" fill="#555">&lt; 50mm</text>
+  </g>
+
+  <!-- Arrow: D2 → No → APPROACH (loop right) -->
+  <path d="M585,478 L640,478 L640,400 L590,400" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#arrow-no)"/>
+  <text x="648" y="440" font-size="10" font-weight="bold" fill="#c62828">No</text>
+
+  <!-- Arrow: D2 → Yes → LOWER SCOOP -->
+  <line x1="500" y1="503" x2="500" y2="530" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow-yes)"/>
+  <text x="510" y="522" font-size="10" font-weight="bold" fill="#2e7d32">Yes</text>
+
+  <!-- ==================== S4: LOWER SCOOP ==================== -->
+  <g transform="translate(500, 558)" filter="url(#shadow)">
+    <rect x="-90" y="-22" width="180" height="44" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">S4: LOWER SCOOP</text>
+    <text x="0" y="12" text-anchor="middle" font-size="9" fill="#555">MG996R servo → scoop down</text>
+  </g>
+
+  <!-- Arrow: LOWER SCOOP → BRUSH COLLECT -->
+  <line x1="500" y1="580" x2="500" y2="608" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ==================== S5: BRUSH COLLECT ==================== -->
+  <g transform="translate(500, 636)" filter="url(#shadow)">
+    <rect x="-90" y="-22" width="180" height="44" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">S5: BRUSH COLLECT</text>
+    <text x="0" y="12" text-anchor="middle" font-size="9" fill="#555">Brush motor rolls shuttle in</text>
+  </g>
+
+  <!-- Brush motor annotation -->
+  <g transform="translate(250, 626)">
+    <rect x="-90" y="-18" width="180" height="36" rx="4" fill="#fff9c4" stroke="#f57f17" stroke-width="1" stroke-dasharray="4,2"/>
+    <text x="0" y="-3" text-anchor="middle" font-size="9" font-weight="bold" fill="#f57f17">JGA25-370 brush motor</text>
+    <text x="0" y="10" text-anchor="middle" font-size="8" fill="#555">PWM speed: ~120 RPM</text>
+  </g>
+  <line x1="340" y1="636" x2="410" y2="636" stroke="#f57f17" stroke-width="1" stroke-dasharray="4,2"/>
+
+  <!-- Arrow: BRUSH COLLECT → RAISE SCOOP -->
+  <line x1="500" y1="658" x2="500" y2="686" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ==================== S6: RAISE SCOOP ==================== -->
+  <g transform="translate(500, 714)" filter="url(#shadow)">
+    <rect x="-90" y="-22" width="180" height="44" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="bold" fill="#e65100">S6: RAISE SCOOP</text>
+    <text x="0" y="12" text-anchor="middle" font-size="9" fill="#555">MG996R servo → scoop up</text>
+  </g>
+
+  <!-- Arrow: RAISE SCOOP → FULL CHECK -->
+  <line x1="500" y1="736" x2="500" y2="765" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+  <!-- ==================== D3: Storage bin full? ==================== -->
+  <g transform="translate(500, 793)">
+    <polygon points="0,-25 85,0 0,25 -85,0" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="0" y="-3" text-anchor="middle" font-size="10" font-weight="bold" fill="#6a1b9a">Bin full?</text>
+    <text x="0" y="10" text-anchor="middle" font-size="8" fill="#555">IR sensor</text>
+  </g>
+
+  <!-- Arrow: D3 → No → SCAN (loop back up, far left) -->
+  <path d="M415,793 L180,793 L180,243 L410,243" fill="none" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrow-loop)"/>
+  <text x="170" y="780" font-size="10" font-weight="bold" fill="#6a1b9a" text-anchor="end">No</text>
+  <text x="170" y="794" font-size="8" fill="#888" text-anchor="end">continue</text>
+  <text x="170" y="808" font-size="8" fill="#888" text-anchor="end">collecting</text>
+
+  <!-- Arrow: D3 → Yes → RELEASE -->
+  <line x1="500" y1="818" x2="500" y2="845" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow-yes)"/>
+  <text x="510" y="838" font-size="10" font-weight="bold" fill="#2e7d32">Yes</text>
+
+  <!-- ==================== S7: RELEASE ==================== -->
+  <g transform="translate(500, 873)" filter="url(#shadow)">
+    <rect x="-90" y="-22" width="180" height="44" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="0" y="-4" text-anchor="middle" font-size="12" font-weight="bold" fill="#6a1b9a">S7: RELEASE</text>
+    <text x="0" y="12" text-anchor="middle" font-size="9" fill="#555">SG90 flap door opens</text>
+  </g>
+
+  <!-- Arrow: RELEASE → back to IDLE (right side loop) -->
+  <path d="M590,873 L870,873 L870,170 L590,170" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow-loop)"/>
+  <text x="878" y="520" font-size="10" font-weight="bold" fill="#6a1b9a" transform="rotate(90,878,520)">Return to IDLE</text>
+
+  <!-- ==================== Legend ==================== -->
+  <g transform="translate(130, 85)">
+    <rect x="0" y="0" width="200" height="150" rx="6" fill="#fff" stroke="#ddd" stroke-width="1"/>
+    <text x="100" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Legend</text>
+    <line x1="10" y1="30" x2="190" y2="30" stroke="#eee" stroke-width="1"/>
+
+    <!-- State -->
+    <rect x="15" y="40" width="30" height="16" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+    <text x="55" y="52" font-size="10" fill="#333">Perception state</text>
+
+    <rect x="15" y="64" width="30" height="16" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+    <text x="55" y="76" font-size="10" fill="#333">Action state</text>
+
+    <rect x="15" y="88" width="30" height="16" rx="4" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+    <text x="55" y="100" font-size="10" fill="#333">Post-action state</text>
+
+    <!-- Decision -->
+    <polygon points="30,118 45,126 30,134 15,126" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+    <text x="55" y="130" font-size="10" fill="#333">Decision point</text>
+  </g>
+
+  <!-- ==================== Hardware Components (right annotation) ==================== -->
+  <g transform="translate(780, 610)">
+    <rect x="0" y="0" width="190" height="180" rx="6" fill="#fff" stroke="#ddd" stroke-width="1"/>
+    <text x="95" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Key Components</text>
+    <line x1="10" y1="30" x2="180" y2="30" stroke="#eee" stroke-width="1"/>
+
+    <circle cx="20" cy="48" r="5" fill="#4caf50"/>
+    <text x="32" y="52" font-size="9" fill="#333">Camera (RPi Cam v3)</text>
+
+    <circle cx="20" cy="70" r="5" fill="#42a5f5"/>
+    <text x="32" y="74" font-size="9" fill="#333">Ultrasonic (HC-SR04)</text>
+
+    <circle cx="20" cy="92" r="5" fill="#ff5722"/>
+    <text x="32" y="96" font-size="9" fill="#333">IR sensor (bin full)</text>
+
+    <circle cx="20" cy="114" r="5" fill="#ff9800"/>
+    <text x="32" y="118" font-size="9" fill="#333">MG996R (scoop servo)</text>
+
+    <circle cx="20" cy="136" r="5" fill="#9c27b0"/>
+    <text x="32" y="140" font-size="9" fill="#333">SG90 (flap door servo)</text>
+
+    <circle cx="20" cy="158" r="5" fill="#f57f17"/>
+    <text x="32" y="162" font-size="9" fill="#333">JGA25-370 (brush motor)</text>
+  </g>
+</svg>

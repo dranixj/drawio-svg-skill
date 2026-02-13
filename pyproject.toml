@@ -1,0 +1,26 @@
+[project]
+name = "drawio-svg-skill"
+version = "0.1.0"
+description = "draw.io SVG diagram tool — create, convert, sync, and wrap .drawio.svg files"
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "lxml>=4.9",
+    "cssutils>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
